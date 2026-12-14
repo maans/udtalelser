@@ -1630,7 +1630,6 @@ function resolveTeacherMatch(raw) {
   const exact = all.find(n => normalizeName(n) === nIn);
   if (exact) return { raw: input, resolved: exact };
 
-  // Partial match: allow "Måns" -> "Måns Patrik Mårtensson" etc.
   const partial = all.filter(n => normalizeName(n).includes(nIn));
   if (partial.length === 1) return { raw: input, resolved: partial[0] };
 
@@ -2661,7 +2660,6 @@ function rebuildAliasMapFromStudents(studs){
   // Brug de initialer, der allerede er beregnet ved import (kontaktlaererX_ini).
   // De kan indeholde eksplicitte overrides fra CSV ("Initialer for k-lærer1/2").
   // Hvis vi i stedet danner initialer ud fra navnet her, ender vi med at "genopfinde"
-  // auto-initialer (fx Andreas Bech Pedersen -> AP), selv om CSV'en siger AB.
   (studs || []).forEach(st => {
     if (!st) return;
 
@@ -3079,7 +3077,6 @@ const klasse = get('klasse');
 
   // ---------- Canonicalize K-lærer initials across dataset ----------
   // In nogle CSV'er kan samme kontaktlærer optræde med både auto-initialer
-  // (fx Andreas Bech Pedersen -> AP) og et eksplicit override (fx AB).
   // Vi ønsker én entydig initial pr. fulde navn i hele datasættet.
   // Heuristik:
   //   - Hvis et fulde navn har mindst én initial som afviger fra autoInitials(fullName),
